@@ -69,11 +69,24 @@ Route::redirect('/home', '/');
   
 Route::permanentRedirect('/katalog-lama', '/info'); 
 
-Route::get('/produk',[ProdukController::class, 'index'])->name('produk.index');
+Route::get('/produk',[ProdukController::class, 'index'])->name('products.index');
 
-Route::get('/produk/{id}',[ProdukController::class, 'show'])->name('produk.show');
+Route::get('/produk/{id}',[ProdukController::class, 'show'])->name('products.show');
 
 Route::resource('produk',ProdukController::class);
+
+Route::get('/products',
+  [ProdukController::class,
+   'index']);
+
+/*Route::get('/products/{id}',
+  function ($id) {
+    return 'Produk # ' . $id;
+  });*/
+
+ Route::get('/products/{id}',[ProdukController::class,
+  'show']);
+   
 
 Route::fallback(function () { 
     return response('Maaf, halaman yang Anda cari tidak tersedia.', 404); 
