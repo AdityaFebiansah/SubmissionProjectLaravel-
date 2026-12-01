@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\BeritaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -102,6 +103,15 @@ Route::post('/jurusan',[JurusanController::class, 'store'])
     ->name('jurusan.store');
 Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
 
+Route::get('/jurusan/{jurusan}/edit',
+[JurusanController::class, 'edit'])
+->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}',
+[JurusanController::class, 'update'])
+->name('jurusan.update');
+
+
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])
     ->name('matakuliah.index');
 Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])
@@ -110,3 +120,11 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])
     ->name('matakuliah.store');
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
     ->name('matakuliah.show');
+//databerita
+Route::get('/berita', [BeritaController::class, 'index']);
+
+//formtambahberita
+Route::get('/berita/create', [BeritaController::class, 'create']);
+
+//formsimpandataberita
+Route::post('/berita', [BeritaController::class, 'store']); 
