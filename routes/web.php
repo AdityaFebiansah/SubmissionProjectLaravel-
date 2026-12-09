@@ -5,111 +5,122 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
 use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\PeminjamanController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/sapa',function(){
+Route::get('/sapa', function () {
     return 'Selamat datang di Aplikasi Perpustakaan Kampus!';
 });
 
-Route::get('/tanggal',fn()=>now()->translatedFormat('l, d F Y;'));
+Route::get('/tanggal', fn() => now()->translatedFormat('l, d F Y;'));
 
-Route::get('/info', fn()=>[
+Route::get('/info', fn() => [
     'aplikasi' => 'Perpustakaan Kampus',
     'versi' => '1.0',
     'framework' => 'Laravel 13',
 ]);
-Route::get('/anggota/{nama}', function (string $nama) { 
-    return "Anggota perpustakaan: {$nama}"; 
-}); 
+Route::get('/anggota/{nama}', function (string $nama) {
+    return "Anggota perpustakaan: {$nama}";
+});
 
-Route::get('/rak/{genre?}', function (?string $genre = 'umum') { 
-    return "Menampilkan rak buku genre: {$genre}"; 
-}); 
+Route::get('/rak/{genre?}', function (?string $genre = 'umum') {
+    return "Menampilkan rak buku genre: {$genre}";
+});
 
-Route::get('/buku/{kategori}/tahun/{tahun}', function (string $kategori, int 
-$tahun) { 
-    return "Buku kategori {$kategori} terbitan tahun {$tahun}"; 
-}); 
+Route::get('/buku/{kategori}/tahun/{tahun}', function (string $kategori, int
+$tahun) {
+    return "Buku kategori {$kategori} terbitan tahun {$tahun}";
+});
 
-Route::get('/peminjaman/{id}', function (int $id) { 
-    return "Detail peminjaman nomor {$id}"; 
-})->whereNumber('id'); 
-  
-Route::get('/penulis/{nama}', function (string $nama) { 
-    return "Penulis: {$nama}"; 
-})->whereAlpha('nama'); 
-  
-Route::get('/isbn/{isbn}', function (string $isbn) { 
-    return "ISBN: {$isbn}"; 
-})->where('isbn', '[0-9]{13}'); 
-  
-Route::get('/status/{status}', function (string $status) { 
-    return "Status peminjaman: {$status}"; 
+Route::get('/peminjaman/{id}', function (int $id) {
+    return "Detail peminjaman nomor {$id}";
+})->whereNumber('id');
+
+Route::get('/penulis/{nama}', function (string $nama) {
+    return "Penulis: {$nama}";
+})->whereAlpha('nama');
+
+Route::get('/isbn/{isbn}', function (string $isbn) {
+    return "ISBN: {$isbn}";
+})->where('isbn', '[0-9]{13}');
+
+Route::get('/status/{status}', function (string $status) {
+    return "Status peminjaman: {$status}";
 })->whereIn('status', ['dipinjam', 'dikembalikan', 'terlambat']);
 
-Route::view('/layanan', 'layanan')->name('layanan'); 
-  
-Route::get('/bantuan', function () { 
-    return view('bantuan', ['telepon' => '(024) 1234567']); 
-})->name('bantuan'); 
+Route::view('/layanan', 'layanan')->name('layanan');
 
-Route::prefix('petugas')->name('petugas.')->group(function () { 
-  
-    Route::get('/beranda', fn () => 'Beranda Petugas') 
+Route::get('/bantuan', function () {
+    return view('bantuan', ['telepon' => '(024) 1234567']);
+})->name('bantuan');
+
+Route::prefix('petugas')->name('petugas.')->group(function () {
+
+    Route::get('/beranda', fn() => 'Beranda Petugas')
         ->name('beranda');     // URL: /petugas/beranda, nama: petugas.beranda 
-  
-    Route::get('/laporan', fn () => 'Laporan Peminjaman') 
-        ->name('laporan'); 
-        
-    Route::get('/anggota/{id}', fn ($id) => "Anggota dengan ID: $id") 
+
+    Route::get('/laporan', fn() => 'Laporan Peminjaman')
+        ->name('laporan');
+
+    Route::get('/anggota/{id}', fn($id) => "Anggota dengan ID: $id")
         ->name('petugas.anggota');
 });
 
-Route::redirect('/home', '/'); 
-  
-Route::permanentRedirect('/katalog-lama', '/info'); 
+Route::redirect('/home', '/');
 
-Route::get('/produk',[ProdukController::class, 'index'])->name('products.index');
+Route::permanentRedirect('/katalog-lama', '/info');
 
-Route::get('/produk/{id}',[ProdukController::class, 'show'])->name('products.show');
+Route::get('/produk', [ProdukController::class, 'index'])->name('products.index');
 
-Route::resource('produk',ProdukController::class);
+Route::get('/produk/{id}', [ProdukController::class, 'show'])->name('products.show');
 
-Route::get('/products',
-  [ProdukController::class,
-   'index']);
+Route::resource('produk', ProdukController::class);
+
+Route::get(
+    '/products',
+    [
+        ProdukController::class,
+        'index'
+    ]
+);
 
 /*Route::get('/products/{id}',
   function ($id) {
     return 'Produk # ' . $id;
   });*/
 
- Route::get('/products/{id}',[ProdukController::class,
-  'show']);
-   
+Route::get('/products/{id}', [
+    ProdukController::class,
+    'show'
+]);
 
-Route::fallback(function () { 
-    return response('Maaf, halaman yang Anda cari tidak tersedia.', 404); 
-}); 
 
-Route::get('/jurusan',[JurusanController::class, 'index'])
+Route::fallback(function () {
+    return response('Maaf, halaman yang Anda cari tidak tersedia.', 404);
+});
+
+Route::get('/jurusan', [JurusanController::class, 'index'])
     ->name('jurusan.index');
-Route::get('/jurusan/create',[JurusanController::class, 'create'])
+Route::get('/jurusan/create', [JurusanController::class, 'create'])
     ->name('jurusan.create');
-Route::post('/jurusan',[JurusanController::class, 'store'])
+Route::post('/jurusan', [JurusanController::class, 'store'])
     ->name('jurusan.store');
 Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
 
-Route::get('/jurusan/{jurusan}/edit',
-[JurusanController::class, 'edit'])
-->name('jurusan.edit');
+Route::get(
+    '/jurusan/{jurusan}/edit',
+    [JurusanController::class, 'edit']
+)
+    ->name('jurusan.edit');
 
-Route::put('/jurusan/{jurusan}',
-[JurusanController::class, 'update'])
-->name('jurusan.update');
+Route::put(
+    '/jurusan/{jurusan}',
+    [JurusanController::class, 'update']
+)
+    ->name('jurusan.update');
 
 
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])
@@ -127,4 +138,14 @@ Route::get('/berita', [BeritaController::class, 'index']);
 Route::get('/berita/create', [BeritaController::class, 'create']);
 
 //formsimpandataberita
-Route::post('/berita', [BeritaController::class, 'store']); 
+Route::post('/berita', [BeritaController::class, 'store']);
+
+Route::get('/', fn() => redirect('/inner'));
+
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});
